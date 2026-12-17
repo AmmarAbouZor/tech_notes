@@ -7,14 +7,21 @@ repo with the commands:
 # Create directory for the repo manually (before calling clone)
 mkdir repo_name; cd repo_name
 
-# Clone the bare repo into .bare directory to have clean root
-git clone --bare {LINK} .bare
+# Clone the bare repo into .bare directory to have clean root. 
+# Use one branch to avoid mapping all remote branches to local ones.
+git clone --bare --single-branch --branch {BRANCH} {LINK} .bare
 
 # Create the pointer file (Connects root to .bare dir)
 echo "gitdir: ./.bare" > .git
 
 #  Enable fetching (Makes it act like a client, not a server)
 git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+
+# Create worktree for main or master branch
+git worktrees add main
+
+# Set tracking for the branch
+cd main && git branch --set-upstream-to=origin/main
 ```
 
 To initial some of the worktrees which doesn't have a branch for them yet, we create a local branch and keep it as slot for them.
